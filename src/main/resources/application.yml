@@ -1,0 +1,32 @@
+server:
+  port: 8080
+  address: 127.0.0.1
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:naac-development-secret-change-before-production}
+    bootstrap-admin:
+      enabled: true
+      username: ${ADMIN_USERNAME:admin}
+      password: ${ADMIN_PASSWORD:admin123}
+    sample-user:
+      enabled: ${SAMPLE_USER_ENABLED:true}
+      username: ${SAMPLE_USER_USERNAME:test.user}
+      enroll-id: ${SAMPLE_USER_ENROLL_ID:TEST-USER-001}
+      password: ${SAMPLE_USER_PASSWORD:TestUser123!}
+  mongodb:
+    initialize-collections: true
+    collections: users,counters,institutions
+    initialize-sample-data: true
+spring:
+  data:
+    mongodb:
+      auto-index-creation: true
+  graphql:
+    schema:
+      locations: classpath*:graphql/**/
+    graphiql:
+      enabled: true
+      path: /graphiql
+  mongodb:
+    uri: mongodb://localhost:27017/naac_erp

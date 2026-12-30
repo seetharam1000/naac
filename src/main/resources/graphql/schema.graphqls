@@ -1,0 +1,85 @@
+type Query {
+    institution(academicYear: ID!): InstitutionPayload
+    institutions: [InstitutionPayload!]!
+}
+type Mutation {
+    login(enrollId: String!, password: String!): UserPayload!
+    createUser(input: UserPayloadInput!): UserPayload!
+    saveInstitution(input: InstitutionInput!): InstitutionPayload!
+}
+type InstitutionPayload {
+    academicYear: ID!
+    institutionName: String!
+    profileTitle: String
+    description: String
+    institutionType: String!
+    affiliationStatus: String!
+    affiliatingUniversity: String
+    createdDate: String!
+    updatedDate: String!
+    createdBy: String
+    updatedBy: String
+    status: Boolean!
+    message: String!
+}
+input InstitutionInput {
+    academicYear: ID!
+    institutionName: String!
+    profileTitle: String
+    description: String
+    institutionType: String!
+    affiliationStatus: String!
+    affiliatingUniversity: String
+}
+type UserPayload {
+    username: String
+    enrollId: String
+    password: String
+    department: String
+    category: String
+    designation: String
+    dob: String
+    doj: String
+    doe: String
+    doeReason: String
+    createdDate: String
+    updatedDate: String
+    createdBy: String
+    updatedBy: String
+    role: UserRole
+    emailId: String
+    primaryMobileNumber: String
+    secondaryMobileNumber: String
+    gender: Gender
+    status: Boolean!
+    token: String
+    message: String!
+    profileImage: String
+}
+enum UserRole {
+    ADMIN
+    USER
+}
+enum Gender {
+    Male
+    Female
+    Transgender
+}
+input UserPayloadInput {
+    username: String!
+    password: String!
+    enrollId: String!
+    department: String!
+    category: String!
+    designation: String!
+    dob: String!
+    doj: String!
+    doe: String
+    doeReason: String
+    role: UserRole!
+    emailId: String!
+    primaryMobileNumber: String!
+    secondaryMobileNumber: String
+    gender: Gender!
+    profileImage: String
+}
