@@ -55,11 +55,11 @@ public class UserService {
         String actorEnrollId = currentUserService.currentEnrollId();
         Users user = usersRepository.save(new Users(sequenceService.nextUserSno(), input.username(), input.enrollId(),
                 passwordEncoder.encode(input.password()), input.role(), input.emailId(), input.primaryMobileNumber(),
-                input.secondaryMobileNumber(), input.gender(), input.department(), input.category(),
+                input.secondaryMobileNumber(), input.gender(), input.department(), input.departmentId(), input.category(),
                 input.designation(), input.dob(), input.doj(), input.doe(), input.doeReason(), now, now,
                 actorEnrollId, actorEnrollId, input.profileImage()));
 
-        return new UserPayload(user.username(), null, user.enrollId(), user.department(), user.category(),
+        return new UserPayload(user.username(), null, user.enrollId(), user.department(), user.departmentId(), user.category(),
                 user.designation(), user.dob(), user.doj(), user.doe(), user.doeReason(), user.createdDate(),
                 user.updatedDate(),
                 user.createdBy(), user.updatedBy(), user.role(), user.emailId(), user.primaryMobileNumber(),
@@ -72,6 +72,7 @@ public class UserService {
                 || input.emailId() == null || input.emailId().isBlank()
                 || input.primaryMobileNumber() == null || input.primaryMobileNumber().isBlank()
                 || input.department() == null || input.department().isBlank()
+                || input.departmentId() == null || input.departmentId().isBlank()
                 || input.category() == null || input.category().isBlank()
                 || input.designation() == null || input.designation().isBlank()
                 || input.gender() == null
@@ -81,7 +82,7 @@ public class UserService {
 
     private UserPayload registrationFailure(String message) {
         return new UserPayload(null, null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, null, false, null, message, null);
+                null, null, null, null, null, null, null, null, null, false, null, message, null);
     }
 
     public UserPayload loginCheck(String enrollId, String password) {
@@ -108,7 +109,7 @@ public class UserService {
         String token = jwtEncoder.encode(JwtEncoderParameters.from(
                 JwsHeader.with(MacAlgorithm.HS256).build(), claims)).getTokenValue();
 
-        return new UserPayload(user.username(), null, user.enrollId(), user.department(), user.category(),
+        return new UserPayload(user.username(), null, user.enrollId(), user.department(), user.departmentId(), user.category(),
                 user.designation(), user.dob(), user.doj(), user.doe(), user.doeReason(), user.createdDate(),
                 user.updatedDate(),
                 user.createdBy(), user.updatedBy(), role, user.emailId(), user.primaryMobileNumber(),
@@ -117,6 +118,7 @@ public class UserService {
 
     private UserPayload invalidCredentials() {
         return new UserPayload(null, null, null, null, null, null, null, null, null, null, null, null,
-                null, null, null, null, null, null, null, false, null, "Invalid enrollment ID or password", null);
+                null, null, null, null, null, null, null, null, false, null,
+                "Invalid enrollment ID or password", null);
     }
 }

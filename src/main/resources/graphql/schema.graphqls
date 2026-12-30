@@ -1,11 +1,40 @@
 type Query {
     institution(academicYear: ID!): InstitutionPayload
     institutions: [InstitutionPayload!]!
+    department(id: ID!): Department
+    departments: [Department!]!
 }
 type Mutation {
     login(enrollId: String!, password: String!): UserPayload!
     createUser(input: UserPayloadInput!): UserPayload!
     saveInstitution(input: InstitutionInput!): InstitutionPayload!
+    saveDepartment(input: DepartmentInput!): Department!
+}
+type Department {
+    id: ID!
+    departmentName: String!
+    hod: String!
+    facultyCount: Int!
+    studentCount: Int!
+    program: DepartmentProgram!
+    status: DepartmentStatus!
+}
+input DepartmentInput {
+    id: ID!
+    departmentName: String!
+    hod: String!
+    facultyCount: Int!
+    studentCount: Int!
+    program: DepartmentProgram!
+    status: DepartmentStatus!
+}
+enum DepartmentProgram {
+    BE
+    ME
+}
+enum DepartmentStatus {
+    ACTIVE
+    INACTIVE
 }
 type InstitutionPayload {
     academicYear: ID!
@@ -36,6 +65,7 @@ type UserPayload {
     enrollId: String
     password: String
     department: String
+    departmentId: ID
     category: String
     designation: String
     dob: String
@@ -70,6 +100,7 @@ input UserPayloadInput {
     password: String!
     enrollId: String!
     department: String!
+    departmentId: ID!
     category: String!
     designation: String!
     dob: String!

@@ -97,8 +97,24 @@ public class MongoCollectionInitializer implements ApplicationRunner {
             case "users" -> userSchema();
             case "counters" -> counterSchema();
             case "institutions" -> institutionSchema();
+            case "departments" -> departmentSchema();
             default -> new Document("bsonType", "object");
         };
+    }
+
+    private Document departmentSchema() {
+        Document properties = new Document("_id", stringField())
+                .append("DepartmentName", stringField())
+                .append("HOD", stringField())
+                .append("FacultyCount", new Document("bsonType", List.of("int", "long")).append("minimum", 0))
+                .append("StudentCount", new Document("bsonType", List.of("int", "long")).append("minimum", 0))
+                .append("Program", new Document("bsonType", "string").append("enum", List.of("BE", "ME")))
+                .append("Status", new Document("bsonType", "string").append("enum", List.of("ACTIVE", "INACTIVE")));
+        return new Document("bsonType", "object")
+                .append("additionalProperties", true)
+                .append("required", List.of("_id", "DepartmentName", "HOD", "FacultyCount",
+                        "StudentCount", "Program", "Status"))
+                .append("properties", properties);
     }
 
     private Document institutionSchema() {
@@ -132,6 +148,7 @@ public class MongoCollectionInitializer implements ApplicationRunner {
                 .append("Gender", new Document("bsonType", List.of("string", "null"))
                         .append("enum", java.util.Arrays.asList("Male", "Female", "Transgender", null)))
                 .append("Department", stringField())
+                .append("DepartmentId", stringField())
                 .append("Category", stringField())
                 .append("Designation", stringField())
                 .append("DOB", new Document("bsonType", "string").append("pattern", "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))
@@ -147,7 +164,7 @@ public class MongoCollectionInitializer implements ApplicationRunner {
         return new Document("bsonType", "object")
                 .append("additionalProperties", true)
                 .append("required", List.of("_id", "Username", "EnrollId", "Password",
-                        "Department", "Category", "Designation", "DOB", "DOJ", "CreatedDate", "UpdatedDate"))
+                        "Department", "DepartmentId", "Category", "Designation", "DOB", "DOJ", "CreatedDate", "UpdatedDate"))
                 .append("properties", properties);
     }
 

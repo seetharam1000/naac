@@ -16,7 +16,7 @@ app:
       password: ${SAMPLE_USER_PASSWORD:TestUser123!}
   mongodb:
     initialize-collections: true
-    collections: users,counters,institutions
+    collections: users,counters,institutions,departments
     initialize-sample-data: true
 spring:
   data:

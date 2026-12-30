@@ -1,3 +1,4 @@
+/*
 package com.org.naac.service;
 
 import com.org.naac.enums.Gender;
@@ -46,7 +47,7 @@ public class SampleUserInitializer implements ApplicationRunner {
         Instant now = Instant.now();
         usersRepository.save(new Users(sequenceService.nextUserSno(), username, enrollId,
                 passwordEncoder.encode(password), UsersRole.USER, "test.user@example.com", "5550001001", null,
-                Gender.Male, "Testing", "Non-Teaching", "Test User", "1995-01-15", "2020-01-15",
+                Gender.Male, "Testing", "testing", "Non-Teaching", "Test User", "1995-01-15", "2020-01-15",
                 null, null, now, now, "admin", "admin", null));
     }
-}
+}*/
